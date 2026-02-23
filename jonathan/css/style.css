@@ -1,0 +1,84 @@
+:root{
+  --bg-start:#ffffff;
+  --bg-end:#f7f9fc;
+  --surface:#ffffff; /* card surface */
+  --fg:#0b1220; /* dark text */
+  --muted:#6c757d;
+  --accent:#0d6efd; /* primary blue */
+  --accent-2:#6c5ce7; /* secondary violet */
+  --glass: rgba(11,17,32,0.02);
+}
+html,body{height:100%;}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;transition:background .25s ease;color:var(--fg);background:linear-gradient(120deg,var(--bg-start),var(--bg-end))}
+
+/* Navbar */
+.navbar{background:rgba(255,255,255,0.9)!important;backdrop-filter: blur(6px);box-shadow:0 6px 18px rgba(14,30,37,0.06)}
+.navbar .navbar-brand{color:var(--fg)!important}
+.navbar .nav-link{color:var(--muted)!important}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--fg)!important}
+
+/* Hero */
+.hero{background-image:radial-gradient(600px 260px at 12% 16%, rgba(13,110,253,0.06), transparent 10%), radial-gradient(520px 200px at 84% 28%, rgba(108,92,231,0.04), transparent 10%), linear-gradient(180deg, rgba(250,251,255,0.6), rgba(250,251,255,0.95));padding:4.5rem 0;color:var(--fg)}
+.hero .lead{opacity:.95;color:var(--muted)}
+.avatar-lg{width:160px;height:160px;object-fit:cover;border:6px solid rgba(13,110,253,0.06)}
+
+/* Cards and surfaces */
+.card{background:linear-gradient(180deg,var(--surface),rgba(255,255,255,0.98));color:var(--fg);border:1px solid rgba(14,30,37,0.04);border-radius:.85rem;overflow:hidden}
+.project-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(14,30,37,0.08)}
+.project-feature img{max-width:100%;height:auto;display:block}
+.animated-card{transition:transform .35s ease,box-shadow .35s ease}
+.animated-card:hover{transform:translateY(-6px);box-shadow:0 10px 26px rgba(14,30,37,0.06)}
+
+/* Image zoom on hover */
+.project-card .card-img-top{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease}
+.project-card:hover .card-img-top{transform:scale(1.03);filter:brightness(1.02) saturate(1.06)}
+
+/* Headings */
+h1,h2,h3{letter-spacing:-0.25px;color:var(--fg)}
+h1{font-weight:700}
+
+/* Accent for titles */
+.card .card-body h5{color:var(--accent);font-weight:600}
+
+/* Buttons */
+.btn-primary{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 26px rgba(13,110,253,0.08)}
+.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn-outline-light{color:var(--fg);border-color:rgba(14,30,37,0.06)}
+
+/* Badges, lists */
+.badge.bg-light{background:rgba(14,30,37,0.03);color:var(--fg)}
+
+/* Forms */
+form .form-control{background:transparent;border:1px solid rgba(14,30,37,0.06);color:var(--fg);border-radius:.6rem;padding:.8rem}
+form .form-control::placeholder{color:var(--muted)}
+
+/* Footer */
+footer{color:var(--muted)}
+
+/* Small UI helpers */
+.chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;background:var(--glass);color:var(--fg);font-size:.85rem;border:1px solid rgba(14,30,37,0.02)}
+
+/* Subtle surface effect for light cards */
+.card.p-3{background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96));}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(18px) scale(.995);transition:opacity .6s cubic-bezier(.2,.9,.2,1),transform .6s cubic-bezier(.2,.9,.2,1)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.06s}
+.reveal-delay-2{transition-delay:.12s}
+.reveal-delay-3{transition-delay:.18s}
+.reveal-delay-4{transition-delay:.24s}
+.reveal-scale{transform:translateY(10px) scale(.985)}
+
+/* Small accent underline for section headings */
+.section-title{position:relative;padding-bottom:.6rem}
+.section-title::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:48px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:3px}
+
+/* Page enter/exit animations */
+.fade-in{animation:fadeIn .45s ease both}
+.fade-out{animation:fadeOut .33s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}
+
+@media(min-width:992px){.hero{padding:6rem 0}}
